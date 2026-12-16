@@ -1,0 +1,48 @@
+name: Build Physics Quest APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Bundle web app into Android offline assets
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html styles.css app.js labs.js manifest.json sw.js android/app/src/main/assets/www/
+          cp -r data assets android/app/src/main/assets/www/
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk PhysicsQuest-Class7.apk
+
+      - name: Upload PhysicsQuest-Class7.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhysicsQuest-Class7-APK
+          path: PhysicsQuest-Class7.apk
+          retention-days: 90

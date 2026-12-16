@@ -1,0 +1,24 @@
+{
+  "name": "Physics Quest — Class VII Interactive Physics",
+  "short_name": "Physics Quest",
+  "description": "Interactive Foundation Class VII Physics app with 5 full textbook chapters, 30 visual lessons, 13 science labs, and 367 MCQs!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

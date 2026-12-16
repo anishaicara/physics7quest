@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <title>Physics Quest — Interactive Class VII Physics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- Top Navigation & Gamification Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="btn-home" title="Back to Home Dashboard">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">Physics<span class="brand-accent">Quest</span></span>
+      </button>
+
+      <div class="stats-bar">
+        <div class="stat-pill rank-pill" id="stat-rank" title="Your Physics Rank">
+          <span class="stat-emoji">🌟</span>
+          <span id="rank-label">Spark Apprentice</span>
+        </div>
+        <div class="stat-pill xp-pill" title="Total Points (XP)">
+          <span class="stat-emoji">⚡</span>
+          <span id="xp-count">0</span> <span class="stat-unit">XP</span>
+        </div>
+        <div class="stat-pill streak-pill" title="Current Answer Streak">
+          <span class="stat-emoji">🔥</span>
+          <span id="streak-count">0</span>
+        </div>
+        <button class="icon-btn" id="btn-formulas" title="Formula & SI Units Cheat Sheet" aria-label="Open Formula Cheat Sheet">
+          📖
+        </button>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating XP Toast -->
+  <div id="xp-toast" class="xp-toast" aria-live="polite"></div>
+
+  <!-- Main App Root -->
+  <main id="app" class="app-container"></main>
+
+  <!-- Formula & SI Units Cheat Sheet Modal -->
+  <div id="formula-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-labelledby="formula-modal-title">
+      <div class="modal-header">
+        <h2 id="formula-modal-title">📖 Class VII Physics Formula & SI Unit Sheet</h2>
+        <button class="icon-btn" id="btn-close-formulas" aria-label="Close Formula Sheet">✕</button>
+      </div>
+      <div class="formula-grid">
+        <div class="formula-item">
+          <span class="formula-tag">⚡ Electric Current</span>
+          <strong>I = Q / t</strong>
+          <p>Current (A) = Charge (C) ÷ Time (s)</p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-tag">🔦 Light & Mirrors</span>
+          <strong>∠i = ∠r • R = 2f • N = (360°/θ) − 1</strong>
+          <p>Speed of light: 3 × 10⁸ m/s | Plane mirror: u = v</p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-tag">🔥 Heat & Temperature</span>
+          <strong>T_C/5 = (T_F−32)/9 = (T_K−273)/5</strong>
+          <p>1 cal = 4.2 J • 1 kcal = 4200 J • −40°C = −40°F</p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-tag">🚀 Speed & Motion</span>
+          <strong>a = (v − u)/t • v = u + at</strong>
+          <p>g = 9.8 m/s² • 1 km/h = 5/18 m/s • Area(v–t) = Distance</p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-tag">📏 Measurement</span>
+          <strong>1 m³ = 10⁶ cm³ = 1000 L</strong>
+          <p>1 N = 10⁵ dyn • 1 ly = 9.46×10¹⁵ m • 1 Shake = 10⁻⁸ s</p>
+        </div>
+      </div>
+      <div class="si-table-box">
+        <h4>Key SI Units to Remember</h4>
+        <div class="si-chips">
+          <span>Current: <strong>Ampere (A)</strong></span>
+          <span>Charge: <strong>Coulomb (C)</strong></span>
+          <span>Temp: <strong>Kelvin (K)</strong></span>
+          <span>Heat: <strong>Joule (J)</strong></span>
+          <span>Length: <strong>Metre (m)</strong></span>
+          <span>Mass: <strong>Kilogram (kg)</strong></span>
+          <span>Time: <strong>Second (s)</strong></span>
+          <span>Speed: <strong>m/s</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span>⚡ Physics Quest • Foundation Class VII Interactive Edition</span>
+    <button class="footer-reset-btn" id="btn-reset-progress">🔄 Reset Progress</button>
+  </footer>
+
+  <script src="data/measurement.js"></script>
+  <script src="data/motion-time.js"></script>
+  <script src="data/electric-current.js"></script>
+  <script src="data/heat.js"></script>
+  <script src="data/light.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
