@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.PhysicsQuest" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.PhysicsQuest" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">#4f46e5</item>
         <item name="android:navigationBarColor">#f8fafc</item>
     </style>
