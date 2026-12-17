@@ -30,9 +30,12 @@ jobs:
           cp index.html styles.css app.js labs.js manifest.json sw.js android/app/src/main/assets/www/
           cp -r data assets android/app/src/main/assets/www/
 
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+
       - name: Build Debug APK
         working-directory: android
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk PhysicsQuest-Class7.apk
